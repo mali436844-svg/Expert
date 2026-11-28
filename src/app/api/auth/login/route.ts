@@ -22,8 +22,8 @@ function allowLogin(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    if (!process.env.DATABASE_URL) {
-      return NextResponse.json({ error: "Database is not configured. Add DATABASE_URL to your .env file and restart the server." }, { status: 503 });
+    if (!process.env.DB_HOST && !process.env.DATABASE_URL) {
+      return NextResponse.json({ error: "Database is not configured. Add DB_HOST/DB_USER/DB_PASS/DB_NAME to your environment variables." }, { status: 503 });
     }
     if (!allowLogin(request)) return NextResponse.json({ error: "Too many sign-in attempts. Please wait 15 minutes and try again." }, { status: 429 });
     await ensureSeed();
